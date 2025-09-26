@@ -1,22 +1,33 @@
-package repository;
+package app.repository;
 
-import domain.Ticket;
+
+import app.domain.Ticket;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+/*
+Этот класс находится на втором слое нашего приложения - репозитории.
+Задача репозитория - осуществлять доступ к данным, которые хранятся в базе данных.
+В качестве имитации базы данных у нас в этом классе будет выступать Лист.
+
+Репозитории, как правило, реализуют CRUD-функционал.
+CRUD - Create, Read, Update, Delete
+ */
 public class TicketRepository {
 
+    // Имитация базы данных
     private final List<Ticket> database = new ArrayList<>();
 
+    // Поле, которое учитывает, какой сейчас максимальный ID продукта в базе данных
     private long maxId;
 
     // Метод, который сохраняет новый продукт в базе данных (Create)
-    public Ticket save(Ticket ticket) {
-        ticket.setId(++maxId);
-        database.add(ticket);
-        return ticket;
+    public Ticket save(Ticket product) {
+        product.setId(++maxId);
+        database.add(product);
+        return product;
     }
 
     // Метод, который возвращает все продукты из базы данных (Read)
