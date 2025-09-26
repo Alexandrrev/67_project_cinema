@@ -1,13 +1,13 @@
-package repository;
+package app.repository;
 
-import domain.Customer;
+import app.domain.Customer;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CustomRepository {
+public class CustomerRepository {
 
     private final Map<Long, Customer> database = new HashMap<>();
     private long maxId;
@@ -37,4 +37,3 @@ public class CustomRepository {
         database.remove(id);
     }
 }
-
