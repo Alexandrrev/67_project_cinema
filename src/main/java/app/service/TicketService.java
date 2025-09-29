@@ -148,9 +148,11 @@ public class TicketService {
     public static Ticket getActiveTicketById(long numericId) {
         return null;
     }
-    public static Genere generateRandomGenre() {
-        Genere[] genres = Genere.values(); // Получаем все значения перечисления
-        Random random = new Random();
-        return genres[random.nextInt(genres.length)]; // Возвращаем случайный жанр
+    public List<Ticket> getActiveTicketByGenere(Genere genere) {
+        return getAllActiveTicket()
+                .stream()
+                .filter(x -> x.getGenere().equals(genere))
+                .toList();
     }
+
 }
