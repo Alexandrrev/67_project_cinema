@@ -11,12 +11,29 @@ public class Ticket {
 
     private Long id;
     private String title;
+    private Genere genere;
     private double price;
     private boolean active;
 
     public Ticket(String title, double price) {
         this.title = title;
         this.price = price;
+        this.genere = genere;
+    }
+
+    public void setGenere(Genere genere) {
+        this.genere = genere;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public Genere getGenere() {
+        return genere;
+    }
+
+    public Ticket(double numericPrice, String gerne, String title) {
     }
 
     public Long getId() {

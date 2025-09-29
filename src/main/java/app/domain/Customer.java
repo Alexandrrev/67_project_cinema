@@ -4,12 +4,29 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+
 public class Customer {
 
     private Long id;
     private String name;
+    private String gernere;
     private boolean active;
     private List<Ticket> cart = new ArrayList<>();
+
+
+
+    public void setCart(List<Ticket> cart) {
+        this.cart = cart;
+    }
+
+    public Long getId() {
+        return id;
+    }
+    public void Customer(String gernere){
+        this.gernere = gernere;
+    }
+
+
 
     public Customer(String name) {
         this.name = name;

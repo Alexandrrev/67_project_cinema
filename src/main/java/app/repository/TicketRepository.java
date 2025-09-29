@@ -24,10 +24,10 @@ public class TicketRepository {
     private long maxId;
 
     // Метод, который сохраняет новый продукт в базе данных (Create)
-    public Ticket save(Ticket product) {
-        product.setId(++maxId);
-        database.add(product);
-        return product;
+    public Ticket save(Ticket ticket) {
+        ticket.setId(++maxId);
+        database.add(ticket);
+        return ticket;
     }
 
     // Метод, который возвращает все продукты из базы данных (Read)

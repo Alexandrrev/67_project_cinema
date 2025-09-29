@@ -1,5 +1,6 @@
 package app.service;
 
+import app.domain.Genere;
 import app.domain.Ticket;
 import app.exceptions.TicketNotFoundException;
 import app.exceptions.TicketSaveException;
@@ -7,6 +8,7 @@ import app.exceptions.TicketUpdateException;
 import app.repository.TicketRepository;
 
 import java.util.List;
+import java.util.Random;
 
 /*
 Этот класс находится на третьем слое нашего приложения - слой сервисов.
@@ -145,5 +147,10 @@ public class TicketService {
 
     public static Ticket getActiveTicketById(long numericId) {
         return null;
+    }
+    public static Genere generateRandomGenre() {
+        Genere[] genres = Genere.values(); // Получаем все значения перечисления
+        Random random = new Random();
+        return genres[random.nextInt(genres.length)]; // Возвращаем случайный жанр
     }
 }
