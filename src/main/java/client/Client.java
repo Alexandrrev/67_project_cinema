@@ -3,8 +3,10 @@ package client;
 
 import app.cotroller.CustomerController;
 import app.cotroller.TicketController;
+import app.domain.Genere;
 
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class Client {
@@ -64,7 +66,7 @@ public class Client {
 
                 switch (input) {
                     case "1":
-                        System.out.println("Введите название продукта");
+                        System.out.println("Введите название Фильма");
                         String title = scanner.nextLine();
                         System.out.println("Введите цену продукта");
                         String price = scanner.nextLine();
@@ -74,29 +76,29 @@ public class Client {
                         ticketController.getAll().forEach(System.out::println);
                         break;
                     case "3":
-                        System.out.println("Введите идентификатор продукта");
+                        System.out.println("Введите идентификатор Билета");
                         String id = scanner.nextLine();
                         System.out.println(ticketController.getById(id));
                         break;
                     case "4":
-                        System.out.println("Введите идентификатор продукта");
+                        System.out.println("Введите идентификатор билета");
                         id = scanner.nextLine();
-                        System.out.println("Введите новую цену продукта");
+                        System.out.println("Введите новую цену фильма");
                         price = scanner.nextLine();
                         ticketController.update(id, price);
                         break;
                     case "5":
-                        System.out.println("Введите идентификатор продукта");
+                        System.out.println("Введите идентификатор билета");
                         id = scanner.nextLine();
                         ticketController.deleteById(id);
                         break;
                     case "6":
-                        System.out.println("Введите название продукта");
+                        System.out.println("Введите название фильма");
                         title = scanner.nextLine();
                         ticketController.deleteByTitle(title);
                         break;
                     case "7":
-                        System.out.println("Введите идентификатор продукта");
+                        System.out.println("Введите идентификатор билета");
                         id = scanner.nextLine();
                         ticketController.restoreById(id);
                         break;
@@ -110,6 +112,11 @@ public class Client {
                     case "10":
                         System.out.println("Средняя стоимость продукта - " +
                                 ticketController.getTicketsAveragePrice());
+                    case "11":
+                        System.out.println("Vedite janr");
+                         //scanner.nextLine();
+
+
                         break;
                     case "0":
                         return;
@@ -208,7 +215,7 @@ public class Client {
                         System.out.println("Введите идентификатор продукта");
                         ticketId = scanner.nextLine();
                         customerController.removeTicketFromCustomersCart(customerId, ticketId);
-                        break;1
+                        break;
                     case "13":
                         System.out.println("Введите идентификатор покупателя");
                         id = scanner.nextLine();

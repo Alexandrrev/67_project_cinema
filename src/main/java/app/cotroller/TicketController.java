@@ -1,19 +1,14 @@
 package app.cotroller;
 
+
 import app.domain.Ticket;
 import app.service.TicketService;
-
 import java.util.List;
 
-/*
-Этот класс находится на четвёртом слое нашего приложения - слой контроллеров.
-Задача контроллера - принять запрос от внешней программы (клиентом),
-определить, что клиент хочет от нашей программы при помощи этого запроса,
-разобрать все входящие данные и преобразовать их к нужному типу,
-создать джава-объект и вызвать соответствующий метод сервиса.
-Когда сервис отдаст ответ - контроллер его отправляет обратно клиенту.
- */
+
+
 public class TicketController {
+
 
     private final TicketService service = TicketService.getInstance();
 
@@ -73,4 +68,10 @@ public class TicketController {
     public double getTicketsAveragePrice() {
         return service.getActiveTicketsAveragePrice();
     }
+    public Ticket save(String title, String price, String gernere) {
+        double numericPrice = Double.parseDouble(price);
+        Ticket ticket = new Ticket(numericPrice, gernere, title);
+        return service.save(ticket);
+    }
+
 }
